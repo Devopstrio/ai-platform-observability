@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-platform-observability
+  namespace: ai-platform-observability
+  labels:
+    app: ai-platform-observability
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ai-platform-observability
+  template:
+    metadata:
+      labels:
+        app: ai-platform-observability
+    spec:
+      containers:
+        - name: ai-platform-observability
+          image: devopstrio/ai-platform-observability:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: ai-platform-observability-config
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "2048Mi"
