@@ -1,0 +1,4 @@
+# Codeowners for ai-platform-observability
+*         @Devopstrio/ai-platform-observability-team
+/src/     @Devopstrio/python-architects
+/terraform/ @Devopstrio/platform-team
