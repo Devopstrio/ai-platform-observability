@@ -1,0 +1,8 @@
+{
+  "evaluation_status": "EVALUATED",
+  "active_alerts_count": 2,
+  "triggered_alert_names": [
+    "HIGH_P99_LATENCY_VIOLATION",
+    "GPU_OVERHEATING_WARNING"
+  ]
+}

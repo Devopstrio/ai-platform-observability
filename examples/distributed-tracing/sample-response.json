@@ -1,0 +1,6 @@
+{
+  "trace_id": "tr-1001",
+  "spans_collected_count": 8,
+  "root_service": "ai-gateway",
+  "status": "COLLECTED"
+}
