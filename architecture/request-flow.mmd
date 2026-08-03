@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant Gateway as AI Gateway / LLM Cluster
+    participant OTEL as OpenTelemetry Collector
+    participant Metrics as Metrics Aggregator
+    participant Tracer as Distributed Tracer
+    participant Alerts as Alert Manager
+
+    Gateway->>OTEL: Emit OTLP Traces & GPU Telemetry
+    OTEL->>Metrics: Aggregate GPU VRAM & Token Throughput (78.5% GPU, 1420 tokens/sec)
+    OTEL->>Tracer: Collect Distributed Traces (trace_id: tr-1001, 8 spans)
+    Metrics->>Alerts: Evaluate Telemetry Rules (p99_latency_ms: 142.8ms, temp: 65C)
+    Alerts-->>Gateway: Telemetry Evaluated (Status: EVALUATED, Alerts: 0)

@@ -1,0 +1,6 @@
+graph TD
+    AIWorkloads["Multi-Cloud AI Agents & LLM Clusters"] --> OTELCollector["OpenTelemetry Metrics & Trace Collector"]
+    OTELCollector --> MetricsAggregator["GPU Telemetry & Metrics Aggregator"]
+    OTELCollector --> DistributedTracer["Distributed LLM Span Tracer"]
+    MetricsAggregator --> AlertManager["Latency & Token Anomaly Alert Manager"]
+    AlertManager --> DashboardUI["Grafana & CloudWatch Telemetry Dashboards"]
